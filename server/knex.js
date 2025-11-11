@@ -28,6 +28,10 @@ db.isPostgres = isPostgres;
 db.isSQLite = isSQLite;
 db.isMySQL = isMySQL;
 
-db.compatibleILIKE = isPostgres ? "andWhereILike" : "andWhereLike";
+// db.compatibleILIKE = isPostgres ? "andWhereILike" : "andWhereLike";
+
+// use `andWhereILike` for MySQL too
+// see https://github.com/thedevs-network/kutt/issues/945
+db.compatibleILIKE = isPostgres || isMySQL ? "andWhereILike" : "andWhereLike";
 
 module.exports = db;
